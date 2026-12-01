@@ -16,6 +16,15 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="经典背诵">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>
+/* PWA 清单仅在 http(s) 托管时挂载（安卓桌面图标/全屏启动）；
+   本地 file:// 双击打开不注入，避免浏览器报 manifest 加载错误 */
+if (/^https?:$/.test(location.protocol)) {
+  var mf = document.createElement("link");
+  mf.rel = "manifest"; mf.href = "manifest.json";
+  document.head.appendChild(mf);
+}
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23c00000'/%3E%3Ctext x='16' y='23' font-size='19' text-anchor='middle' fill='%23fff8ec' font-family='serif' font-weight='bold'%3E%E5%86%85%3C/text%3E%3C/svg%3E">
 <style>
 /* ============ 设计令牌 ============ */
