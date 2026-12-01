@@ -673,6 +673,14 @@ mark{background:rgba(192,0,0,.16);color:var(--cinnabar);border-radius:3px;paddin
 .focus-nav{display:flex;gap:14px;margin-top:20px}
 .focus-nav .btn{flex:1;padding:12px}
 .focus-nav .btn svg{width:17px;height:17px}
+/* 划屏/按钮翻页的滑入动画 */
+.focus-card.slide-next{animation:segInR .28s ease}
+.focus-card.slide-prev{animation:segInL .28s ease}
+@keyframes segInR{from{opacity:.25;transform:translateX(46px)}to{opacity:1;transform:none}}
+@keyframes segInL{from{opacity:.25;transform:translateX(-46px)}to{opacity:1;transform:none}}
+.swipe-hint{display:none;text-align:center;font-family:var(--sans);font-size:12px;
+  color:var(--ink-3);margin-top:12px;letter-spacing:1px}
+@media(max-width:959px){.swipe-hint{display:block}}
 
 /* ============ 侧栏分段目录 ============ */
 .seg-nav{display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:transparent;
@@ -23287,6 +23295,7 @@ function renderReciteList(view, work, segs) {
   view.innerHTML = h.join("");
   bindRecite(view, segs);
 }
+var reciteSlideDir = "";   // 滑屏/按钮翻页时的滑入方向："next" | "prev"
 function renderReciteFocus(view, work, segs, idx) {
   var seg = segs[idx];
   var h = [];
@@ -23294,7 +23303,9 @@ function renderReciteFocus(view, work, segs, idx) {
   h.push('<div class="focus-top"><button class="btn btn-sm btn-ghost" id="backList">' +
     ICON.list + "返回分段列表</button>");
   h.push('<span class="focus-count">第 ' + (idx + 1) + " / " + segs.length + " 段 · 全篇必背</span></div>");
-  h.push('<article class="focus-card" data-seg="' + seg.id + '">');
+  h.push('<article class="focus-card' + (reciteSlideDir ? " slide-" + reciteSlideDir : "") +
+    '" data-seg="' + seg.id + '">');
+  reciteSlideDir = "";
   h.push('<div class="focus-card-head"><span class="seg-badge lg">' + seg.no + "</span>");
   h.push('<div><div class="focus-work">' + esc(work.title) +
     (work.source ? " · " + esc(work.source) : "") + "</div>");
@@ -23308,17 +23319,51 @@ function renderReciteFocus(view, work, segs, idx) {
     ICON.chevL + "上一段</button>");
   h.push('<button class="btn btn-primary" id="nextSeg">' +
     (idx === segs.length - 1 ? "完成 " : "下一段 ") + ICON.chevR + "</button>");
-  h.push("</div></div>");
+  h.push("</div>");
+  h.push('<div class="swipe-hint">左划下一段 · 右划上一段</div>');
+  h.push("</div>");
   view.innerHTML = h.join("");
   bindRecite(view, segs);
+  bindReciteSwipe(view, segs, idx);
   $("#backList", view).addEventListener("click", function () { go("#/recite"); });
   if (idx > 0) $("#prevSeg", view).addEventListener("click", function () {
+    reciteSlideDir = "prev";
     go("#/recite?seg=" + segs[idx - 1].id);
   });
   $("#nextSeg", view).addEventListener("click", function () {
-    if (idx < segs.length - 1) go("#/recite?seg=" + segs[idx + 1].id);
+    if (idx < segs.length - 1) { reciteSlideDir = "next"; go("#/recite?seg=" + segs[idx + 1].id); }
     else go("#/recite");
   });
+}
+/* 手机划屏翻页：左划下一段、右划上一段。
+ * 防误触：横向位移 ≥60px 且明显大于纵向（1.5 倍），600ms 内完成；
+ * 屏幕左右边缘 24px 内起手不拦截，避开 iOS 侧滑返回手势。 */
+function bindReciteSwipe(view, segs, idx) {
+  var wrap = $(".focus-wrap", view);
+  if (!wrap) return;
+  var sx = 0, sy = 0, st = 0, tracking = false;
+  wrap.addEventListener("touchstart", function (e) {
+    if (e.touches.length !== 1) { tracking = false; return; }
+    var t = e.touches[0];
+    if (t.clientX < 24 || t.clientX > window.innerWidth - 24) { tracking = false; return; }
+    sx = t.clientX; sy = t.clientY; st = Date.now(); tracking = true;
+  }, { passive: true });
+  wrap.addEventListener("touchend", function (e) {
+    if (!tracking) return;
+    tracking = false;
+    var t = e.changedTouches[0];
+    var dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Date.now() - st > 600) return;
+    if (Math.abs(dx) < 60) return;
+    if (Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    if (dx < 0) {
+      if (idx < segs.length - 1) { reciteSlideDir = "next"; go("#/recite?seg=" + segs[idx + 1].id); }
+      else toast("已是最后一段");
+    } else {
+      if (idx > 0) { reciteSlideDir = "prev"; go("#/recite?seg=" + segs[idx - 1].id); }
+      else toast("已是第一段");
+    }
+  }, { passive: true });
 }
 function bindRecite(view, segs) {
   $all(".seg-status", view).forEach(function (b) {
