@@ -207,7 +207,7 @@ h1,h2,h3{font-weight:700;line-height:1.35}
 .page-head{margin-bottom:22px}
 .page-title{font-size:23px;letter-spacing:1px;display:flex;align-items:center;gap:12px}
 .page-title::after{content:"";flex:1;height:1px;background:var(--line)}
-.page-desc{font-family:var(--sans);font-size:14px;color:var(--ink-2);margin-top:8px}
+.page-desc{font-family:var(--sans);font-size:14px;color:var(--ink-2);margin-top:8px;text-wrap:balance}
 
 /* ============ 通用按钮 ============ */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;
@@ -305,10 +305,42 @@ select.filter{padding:9px 12px;border:1px solid var(--line-2);border-radius:6px;
 .p-body{padding:20px 22px;font-size:17px;line-height:2.05;letter-spacing:.4px}
 .p-foot{display:flex;gap:9px;padding:12px 20px;border-top:1px solid var(--line);background:var(--head-bg);flex-wrap:wrap}
 .p-foot .spacer{flex:1}
-.red-text{color:var(--cinnabar);font-weight:700}
-.red-text.under{background:linear-gradient(transparent 62%,var(--cinnabar-bg) 62%)}
+.red-text{color:inherit;font-weight:700}
+.red-text.under{background:transparent}
 u.normal-u{text-decoration-color:var(--ink-3);text-underline-offset:4px}
 .anno{font-family:var(--sans);font-size:.62em;color:var(--ink-3);font-weight:400;margin:0 1px}
+
+/* ============ 条文备注 ============ */
+.p-note{margin:0 22px 18px;padding:12px 15px;border-left:3px solid var(--gold);background:var(--gold-bg);border-radius:0 6px 6px 0}
+.p-note-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:5px}
+.p-note-label{display:inline-flex;align-items:center;gap:5px;font-family:var(--sans);font-size:12px;font-weight:700;color:var(--gold)}
+.p-note-label svg{width:14px;height:14px}
+.p-note-edit{border:0;background:none;color:var(--bamboo);font-size:12px;font-weight:600;padding:2px 0}
+.p-note-edit:hover{text-decoration:underline}
+.p-note-text{font-family:var(--serif);font-size:15px;line-height:1.85;color:var(--ink);word-break:break-word}
+.p-note-editor{margin:0 22px 16px;padding:12px 15px 14px;background:var(--paper-2);border:1px solid var(--line);border-radius:6px}
+.p-note-editor .sn-input{min-height:96px}
+.study-note{background:var(--card);border:1px solid var(--line-2);border-radius:6px;padding:16px;margin-top:0}
+.sn-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.sn-title{display:inline-flex;align-items:center;gap:6px;font-family:var(--sans);font-size:14px;font-weight:700;color:var(--ink)}
+.sn-title svg{width:16px;height:16px;color:var(--gold)}
+.sn-status{font-family:var(--sans);font-size:12px;color:var(--bamboo)}
+.sn-input{width:100%;min-height:150px;resize:vertical;padding:11px 12px;border:1px solid var(--line-2);border-radius:6px;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:15px;line-height:1.8;outline:none}
+.sn-input:focus{border-color:var(--bamboo);background:var(--card)}
+.sn-input::placeholder{color:var(--ink-3);opacity:.82}
+.sn-foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.sn-foot .btn{flex:0 0 auto}
+.sn-tip{margin-top:9px;font-family:var(--sans);font-size:11px;line-height:1.6;color:var(--ink-3)}
+@media(min-width:960px){
+  .study-note{position:sticky;top:76px;max-height:calc(100vh - 100px);overflow:auto}
+  .study-note .sn-input{min-height:220px}
+}
+@media(max-width:520px){
+  .p-note{margin-left:15px;margin-right:15px}
+  .p-note-editor{margin-left:15px;margin-right:15px}
+  .study-note{padding:14px}
+  .study-note .sn-input{min-height:130px}
+}
 
 /* 挖空块 */
 .blank{display:inline-flex;align-items:center;justify-content:center;vertical-align:baseline;
@@ -322,7 +354,7 @@ u.normal-u{text-decoration-color:var(--ink-3);text-underline-offset:4px}
 .blank.normal:hover{border-color:var(--ink-3);background:var(--blank-n-hover)}
 .blank.normal.revealed{background:transparent;border-color:transparent;color:var(--ink);font-family:var(--serif);
   font-size:1em;padding:0;margin:0;font-weight:400}
-.blank.normal.revealed.key{color:var(--cinnabar);font-weight:700}
+.blank.normal.revealed.key{color:var(--ink);font-weight:700}
 
 /* 针灸考点 · 挖空自测 */
 .zk-line{line-height:2.2}
@@ -835,7 +867,7 @@ button:active,.btn:active,.book-card:active,.nav-item:active,.unit-card:active,
 .stat-num small{font-size:14px;font-weight:400;color:var(--ink-3)}
 .stat-num.zhu{color:var(--cinnabar)}
 .stat-label{display:flex;align-items:center;gap:6px;font-family:var(--sans);font-size:12px;color:var(--ink-2);margin-bottom:6px}
-.stat-sub{font-family:var(--sans);font-size:12px;color:var(--ink-3);margin-top:6px}
+.stat-sub{font-family:var(--sans);font-size:12px;color:var(--ink-3);margin-top:6px;text-wrap:balance}
 .book-card small{white-space:nowrap;opacity:.75}
 .focus-layout{display:block}
 .meipi{margin-top:14px}
@@ -1016,7 +1048,8 @@ var ICON = {
   chevL: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>',
   chevR: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>',
   focus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg>',
-  photo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg>'
+  photo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg>',
+  note: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5v15a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5z"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg>'
 };
 
 /* ---------- 持久化 ---------- */
@@ -1032,6 +1065,7 @@ function loadStore() {
   s.qb = s.qb || {};
   s.daily = s.daily || {};
   if (!s.edits || typeof s.edits !== "object" || Array.isArray(s.edits)) s.edits = {};
+  if (!s.notes || typeof s.notes !== "object" || Array.isArray(s.notes)) s.notes = {};
   return s;   // 注意：此处不写库。首次落盘必须等 store 赋值完成，否则会写入 undefined
 }
 function saveStore() { localStorage.setItem(STORE_KEY, JSON.stringify(store)); }
@@ -1067,15 +1101,31 @@ function importBackupFile(file) {
   reader.readAsText(file);
 }
 function pStat(pid) { return store.p[pid] || { s: 0, best: 0, key: 0, t: 0 }; }
+function getNote(pid) {
+  return typeof store.notes[pid] === "string" ? store.notes[pid] : "";
+}
+function saveNote(pid, text) {
+  var val = String(text == null ? "" : text).replace(/\r\n?/g, "\n").trim();
+  if (val) store.notes[pid] = val;
+  else delete store.notes[pid];
+  saveStore();
+  return val;
+}
 function setStatus(pid, status) {
   var r = store.p[pid] || { s: 0, best: 0, key: 0, t: 0 };
   r.s = status; r.t = Date.now();
   store.p[pid] = r; saveStore();
 }
-function bumpDaily(type) {
+function bumpDaily(type, pid) {
   var t = todayStr();
   var d = store.daily[t] || { view: 0, quiz: 0 };
-  d[type] = (d[type] || 0) + 1;
+  if (type === "view") {
+    // 已查看按条目去重：同一编号当天只计一次，切换阅读模式不重复计数
+    d.viewed = d.viewed || {};
+    if (pid && !d.viewed[pid]) { d.viewed[pid] = 1; d.view += 1; }
+  } else {
+    d[type] = (d[type] || 0) + 1;
+  }
   store.daily[t] = d; saveStore();
 }
 
@@ -1299,7 +1349,7 @@ function makeSegmentItem(work, seg) {
 
 /* ---------- 全局界面状态 ---------- */
 var ui = {
-  mode: "origin",      // origin | keyblank | dual
+  mode: "origin",      // origin | dual
   ab: "A",
   ch: -1, si: -1,
   statusF: -1,
@@ -1630,6 +1680,7 @@ function render() {
   if (r.q.ch !== undefined) ui.ch = parseInt(r.q.ch, 10);
   if (r.q.sec !== undefined) ui.si = parseInt(r.q.sec, 10);
   if (r.q.mode) ui.mode = r.q.mode === "write" ? "origin" : r.q.mode;
+  if (ui.mode === "keyblank") ui.mode = "origin";
   renderNav(r.name);
   var view = $("#view");
   view.scrollTop = 0;
@@ -1640,6 +1691,9 @@ function render() {
   if (bookType === "chapter" && r.name === "recite") {
     location.hash = "#/dashboard"; return;
   }
+  if (bookType === "chapter" && r.name === "keypoints") {
+    location.hash = "#/dashboard"; return;
+  }
   if (r.name === "dashboard") renderDashboard(view);
   else if (r.name === "study") renderStudy(view, r.q);
   else if (r.name === "recite") renderRecite(view, r.q);
@@ -1647,7 +1701,7 @@ function render() {
     if (!currentBook().outline) { go("#/dashboard"); return; }
     renderOutline(view, r.q);
   }
-  else if (r.name === "keypoints") renderKeypoints(view, r.q);
+  else if (r.name === "keypoints") renderZhenjiuKeypoints(view);
   else if (r.name === "review") renderReview(view);
   else if (r.name === "search") renderSearch(view, r.q);
   else if (r.name === "bank" || r.name.indexOf("bank/") === 0) renderBank(view, r.name, r.q);
@@ -1669,7 +1723,6 @@ function renderNav(active) {
   h.push('</button>');
   if (book.type === "chapter") {
     h.push(navItem("study", "条文研读", ICON.book, active));
-    h.push(navItem("keypoints", "重点速记", ICON.seal, active));
     h.push(navItem("bank", "习题库", ICON.bank, active));
     h.push(navItem("search", "全文搜索", ICON.search, active));
     h.push('<div class="nav-group-label">章 节 目 录</div>');
@@ -1930,6 +1983,8 @@ function renderDashboard(view) {
   var keyMastery = ALL.reduce(function (s, it) { return s + masteryOf(it); }, 0) / total;
   var keyPct = Math.round(100 * keyMastery);
   var tRec = store.daily[todayStr()] || { view: 0, quiz: 0 };
+  var viewedMap = tRec.viewed || {};
+  var viewedToday = Object.keys(viewedMap).filter(function (id) { return !!MAP[id]; }).length;
 
   var h = [];
   /* 首屏即原文：当前该背的一段 + 圈点进度 + 典籍切换 */
@@ -1938,7 +1993,7 @@ function renderDashboard(view) {
     var firstIt = ALL.filter(function (it) { return pStat(it.pid).s !== 2; })[0] || ALL[0];
     heroLabel = book.title + "　" + firstIt.pid;
     heroLine = openingLine(firstIt.full);
-    heroHref = "#/study?ch=" + firstIt.ci + "&sec=" + firstIt.si + "&mode=keyblank";
+    heroHref = "#/study?ch=" + firstIt.ci + "&sec=" + firstIt.si + "&mode=origin";
   } else {
     var w0 = book.works[0];
     var curSeg = w0.segments.filter(function (s) { return pStat(s.id).s !== 2; })[0] || w0.segments[0];
@@ -1961,7 +2016,7 @@ function renderDashboard(view) {
     ICON.focus + "继续背诵</button>");
   h.push('<button class="btn btn-ghost" id="dashReview">' + ICON.review +
     "今日复习 " + dueCount() + " 张</button></div>");
-  h.push('<div class="dh-meta">今日已查看 ' + (tRec.view || 0) + " 条</div>");
+  h.push('<div class="dh-meta">今日已查看 ' + viewedToday + " 条</div>");
   h.push("</div>");
 
   h.push('<div class="stat-grid">');
@@ -1971,16 +2026,17 @@ function renderDashboard(view) {
     " 条</div></div>");
   h.push('<div class="stat-card"><div class="stat-label">重点掌握度</div>' +
     '<div class="stat-num zhu">' + keyPct + "<small>%</small></div>");
-  h.push('<div class="stat-sub">重点内容的综合掌握比例</div></div>');
+  h.push('<div class="stat-sub">重点字综合掌握比例</div></div>');
   h.push("</div>");
 
   h.push('<div class="panel"><div class="panel-title">' + ICON.target + '快捷开始</div><div class="quick-grid">');
   h.push(quickBtn("#/review", "red", "今日复习", dueCount() + " 张待复习"));
   if (book.type === "chapter") {
     var first = ALL.filter(function (it) { return pStat(it.pid).s !== 2; })[0] || ALL[0];
-    h.push(quickBtn("#/study?ch=" + first.ci + "&sec=" + first.si + "&mode=keyblank", "red",
-      "继续重点挖空", first.pid + "　" + first.ps.source));
-    h.push(quickBtn("#/keypoints", "gold", "重点速记", "红色内容集中强化"));
+    h.push(quickBtn("#/study?ch=" + first.ci + "&sec=" + first.si + "&mode=origin", "red",
+      "继续研读", first.pid + "　" + first.ps.source));
+    h.push(quickBtn("#/bank", "", "习题库", "按单元练习与错题回顾"));
+    h.push(quickBtn("#/search", "", "全文搜索", "按编号、出处或原文定位"));
   } else {
     var w = book.works[0];
     h.push(quickBtn("#/recite", "red", "分段背诵", "共 " + w.segments.length + " 段，逐段记忆"));
@@ -2059,7 +2115,6 @@ function quickBtn(hash, icoCls, t, s) {
  * ============================================================ */
 var MODES = [
   { k: "origin", t: "原文" },
-  { k: "keyblank", t: "重点挖空" },
   { k: "dual", t: "互补挖空" }
 ];
 function filteredItems() {
@@ -2080,16 +2135,14 @@ function studyHash(extra) {
 }
 function renderStudy(view, q) {
   if (q && q.pid && MAP[q.pid]) { renderStudyFocus(view, q.pid, q); return; }
-  bumpDaily("view");
   var h = [];
   h.push('<div class="page-head"><div class="page-title">条文研读</div>');
-  h.push('<div class="page-desc">红色为重点掌握内容；「重点挖空」专攻红色原文，「互补挖空」覆盖全篇</div></div>');
+  h.push('<div class="page-desc">条文研读；「原文」通读，「互补挖空」按句交替遮空，覆盖全篇</div></div>');
 
   h.push('<div class="toolbar">');
   h.push('<div class="mode-tabs">');
   MODES.forEach(function (m) {
-    h.push('<button class="mode-tab' + (ui.mode === m.k ? " active" : "") + '" data-mode="' + m.k + '">' + m.t +
-      (m.k === "keyblank" ? '<span class="ab-tag">重点</span>' : "") + '</button>');
+    h.push('<button class="mode-tab' + (ui.mode === m.k ? " active" : "") + '" data-mode="' + m.k + '">' + m.t + '</button>');
   });
   h.push('</div><div class="tool-row">');
   h.push('<div class="search-box">' + ICON.search + '<input id="kwInput" type="search" placeholder="搜索编号 / 出处 / 原文" value="' + esc(ui.kw) + '"></div>');
@@ -2108,7 +2161,7 @@ function renderStudy(view, q) {
     h.push('<div class="ab-switch"><button data-ab="A" class="' + (ui.ab === "A" ? "active" : "") + '">挖空①</button>');
     h.push('<button data-ab="B" class="' + (ui.ab === "B" ? "active" : "") + '">挖空②</button></div>');
   }
-  if (ui.mode === "keyblank" || ui.mode === "dual") {
+  if (ui.mode === "dual") {
     h.push('<button class="btn btn-sm" id="revealAll">' + ICON.eye + '全部显示</button>');
   }
   h.push(fsCycleHtml());
@@ -2189,11 +2242,18 @@ function renderCardList(view) {
     h.push('</div></div>');
     h.push('<div class="p-body">');
     if (ui.mode === "origin") h.push(originBody(it));
-    else if (ui.mode === "keyblank") h.push(keyblankBody(it));
     else if (ui.mode === "dual") h.push(dualBody(it));
     else h.push(originBody(it));
     h.push('</div>');
+    var note = getNote(it.pid);
+    if (note) {
+      h.push('<div class="p-note"><div class="p-note-head"><span class="p-note-label">' + ICON.note +
+        ' 备注</span><button class="p-note-edit" data-note-edit="' + it.pid + '">编辑</button></div>' +
+        '<div class="p-note-text">' + esc(note).replace(/\n/g, "<br>") + '</div></div>');
+    }
     h.push('<div class="p-foot"><span class="spacer"></span>');
+    h.push('<button class="btn btn-sm btn-ghost" data-note-edit="' + it.pid + '">' + ICON.note +
+      (note ? "编辑备注" : "添加备注") + '</button>');
     h.push('<button class="btn btn-sm btn-ghost" data-focus="' + it.pid + '">' + ICON.focus + "聚焦</button>");
     h.push('</div>');
     h.push('</article>');
@@ -2233,14 +2293,49 @@ function bindCardEvents(list, items) {
       }
     });
   });
+  $all("[data-note-edit]", list).forEach(function (b) {
+    b.addEventListener("click", function (e) {
+      e.stopPropagation();
+      openCardNote(b.closest(".p-card"), b.dataset.noteEdit);
+    });
+  });
   $all("[data-focus]", list).forEach(function (b) {
     b.addEventListener("click", function () { go(studyHash("&pid=" + b.dataset.focus)); });
   });
 }
 
+/* 列表卡片内联备注编辑 */
+function openCardNote(card, pid) {
+  if (!card) return;
+  var editing = $(".p-note-editor", card);
+  if (editing) { $("textarea", editing).focus(); return; }
+  var wrap = document.createElement("div");
+  wrap.className = "p-note-editor";
+  wrap.innerHTML = '<textarea class="sn-input" rows="4" placeholder="写这条的备注、易混点、老师提醒……">' +
+    esc(getNote(pid)) + '</textarea>' +
+    '<div class="sn-foot"><button class="btn btn-sm btn-primary" data-note-save type="button">保存备注</button>' +
+    '<button class="btn btn-sm btn-ghost" data-note-clear type="button">清空</button>' +
+    '<button class="btn btn-sm btn-ghost" data-note-cancel type="button">取消</button></div>';
+  var foot = $(".p-foot", card);
+  card.insertBefore(wrap, foot);
+  var ta = $("textarea", wrap);
+  ta.focus();
+  $("[data-note-save]", wrap).addEventListener("click", function () {
+    saveNote(pid, ta.value);
+    renderCardList($("#view"));
+    toast("备注已保存");
+  });
+  $("[data-note-clear]", wrap).addEventListener("click", function () {
+    saveNote(pid, "");
+    renderCardList($("#view"));
+    toast("备注已清空");
+  });
+  $("[data-note-cancel]", wrap).addEventListener("click", function () { wrap.remove(); });
+}
+
 /* ---------- 单条聚焦：复用背诵聚焦版式，上一条/下一条按当前筛选列表 ---------- */
 function renderStudyFocus(view, pid, q) {
-  bumpDaily("view");
+  bumpDaily("view", pid);
   var it = MAP[pid];
   var items = filteredItems();
   var idx = items.findIndex(function (x) { return x.pid === pid; });
@@ -2258,19 +2353,18 @@ function renderStudyFocus(view, pid, q) {
   h.push('<span class="focus-count">第 ' + (idx + 1) + " / " + items.length + " 条　编号 " + it.pid + "</span></div>");
   h.push('<div class="sf-tools"><div class="mode-tabs">');
   MODES.forEach(function (m) {
-    h.push('<button class="mode-tab' + (ui.mode === m.k ? " active" : "") + '" data-mode="' + m.k + '">' + m.t +
-      (m.k === "keyblank" ? '<span class="ab-tag">重点</span>' : "") + '</button>');
+    h.push('<button class="mode-tab' + (ui.mode === m.k ? " active" : "") + '" data-mode="' + m.k + '">' + m.t + '</button>');
   });
   h.push('</div>');
   if (ui.mode === "dual") {
     h.push('<div class="ab-switch"><button data-ab="A" class="' + (ui.ab === "A" ? "active" : "") + '">挖空①</button>');
     h.push('<button data-ab="B" class="' + (ui.ab === "B" ? "active" : "") + '">挖空②</button></div>');
   }
-  if (ui.mode === "keyblank" || ui.mode === "dual") {
+  if (ui.mode === "dual") {
     h.push('<button class="btn btn-sm" id="revealAll">' + ICON.eye + '全部显示</button>');
   }
   h.push('</div>');
-  h.push('<div class="focus-layout no-aside">');
+  h.push('<div class="focus-layout">');
   h.push('<article class="focus-card p-card' + (reciteSlideDir ? " slide-" + reciteSlideDir : "") +
     '" data-pid="' + it.pid + '">');
   reciteSlideDir = "";
@@ -2284,13 +2378,14 @@ function renderStudyFocus(view, pid, q) {
   h.push('</div></div>');
   h.push('<div class="focus-body">');
   if (ui.mode === "origin") h.push(originBody(it));
-  else if (ui.mode === "keyblank") h.push(keyblankBody(it));
   else if (ui.mode === "dual") h.push(dualBody(it));
   else h.push(originBody(it));
   h.push('</div>');
   h.push('<div class="focus-meta"><span>本条 ' + it.chars.length + ' 字　重点 ' + it.redCount + ' 字</span>' +
     fsCycleHtml() + '</div>');
-  h.push('</article></div>');
+  h.push('</article>');
+  h.push(noteAsideHtml(it));
+  h.push('</div>');
   h.push('<div class="focus-nav">');
   h.push('<button class="btn btn-ghost" id="prevSeg" ' + (idx === 0 ? "disabled" : "") + ">" +
     ICON.chevL + "上一条</button>");
@@ -2303,6 +2398,7 @@ function renderStudyFocus(view, pid, q) {
   var card = $(".focus-card", view);
   bindCardEvents(card, items);
   bindEditTriggers(view);
+  bindNoteEditor(view, it.pid);
   if (ui.mode === "origin") applySearchHits(view, q);
   $all(".mode-tab", view).forEach(function (b) {
     b.addEventListener("click", function () { ui.mode = b.dataset.mode; go(studyHash("&pid=" + pid + sfx)); });
@@ -2338,6 +2434,39 @@ function renderStudyFocus(view, pid, q) {
     function () { if (!goPrev()) toast("已是第一条"); });
 }
 
+/* ---------- 条文备注 ---------- */
+function noteAsideHtml(it) {
+  var note = getNote(it.pid);
+  return '<aside class="study-note" aria-label="条文备注">' +
+    '<div class="sn-head"><span class="sn-title">' + ICON.note + ' 备注</span>' +
+    '<span class="sn-status" id="noteStatus" aria-live="polite"></span></div>' +
+    '<textarea class="sn-input" id="noteInput" rows="7" placeholder="写这条的备注、易混点、老师提醒……">' +
+    esc(note) + '</textarea>' +
+    '<div class="sn-foot"><button class="btn btn-sm btn-primary" id="noteSave" type="button">保存备注</button>' +
+    '<button class="btn btn-sm btn-ghost" id="noteClear" type="button"' + (note ? "" : " disabled") +
+    '>清空</button></div>' +
+    '<div class="sn-tip">仅存本机浏览器，可随备份导出</div></aside>';
+}
+function bindNoteEditor(view, pid) {
+  var input = $("#noteInput", view);
+  if (!input) return;
+  var status = $("#noteStatus", view), clearBtn = $("#noteClear", view), saveBtn = $("#noteSave", view);
+  function persist(showToast) {
+    var val = saveNote(pid, input.value);
+    if (clearBtn) clearBtn.disabled = !val;
+    if (status) status.textContent = val ? "已保存" : "";
+    if (showToast) toast(val ? "备注已保存" : "备注已清空");
+  }
+  input.addEventListener("input", function () { persist(false); });
+  saveBtn.addEventListener("click", function () { persist(true); });
+  clearBtn.addEventListener("click", function () {
+    if (!input.value.trim() && !getNote(pid)) return;
+    input.value = "";
+    persist(true);
+    input.focus();
+  });
+}
+
 /* ---------- 原文模式 ---------- */
 function originBody(it) {
   var out = [];
@@ -2354,36 +2483,6 @@ function originBody(it) {
     if (pi < it.ps.paras.length - 1) out.push('<br><br>');
   });
   return out.join("");
-}
-
-/* ---------- 重点挖空模式 ---------- */
-function keyblankBody(it) {
-  var out = [];
-  var idx = 0;
-  it.ps.paras.forEach(function (para, pi) {
-    para.runs.forEach(function (r) {
-      if (r.sup) return;
-      if (r.red) {
-        var n = r.t.replace(/\s/g, "").length;
-        out.push('<span class="blank" data-n="' + n + '" data-k="k' + it.pid + "_" + idx + '">' + n + "字</span>");
-        idx++;
-      } else out.push(esc(r.t));
-    });
-    if (pi < it.ps.paras.length - 1) out.push('<br><br>');
-  });
-  // 用隐藏模板承载原文，revealed 时替换文本
-  return out.join("") + keyblankTpl(it);
-}
-function keyblankTpl(it) {
-  var tpl = [];
-  var idx = 0;
-  it.ps.paras.forEach(function (para) {
-    para.runs.forEach(function (r) {
-      if (r.sup) return;
-      if (r.red) { tpl.push('<template data-tpl="k' + it.pid + "_" + idx + '">' + esc(r.t) + "</template>"); idx++; }
-    });
-  });
-  return tpl.join("");
 }
 
 /* ---------- 互补挖空模式 ---------- */
@@ -2404,84 +2503,6 @@ function dualBody(it) {
     tpl.push('<template data-tpl="d' + it.pid + "_" + i + '">' + esc(s.text) + "</template>");
   });
   return out.join("") + tpl.join("");
-}
-
-/* ============================================================
- * 重点速记
- * ============================================================ */
-if (!ui.kpCh && ui.kpCh !== 0) ui.kpCh = -1;
-ui.kpShow = {};
-function renderKeypoints(view) {
-  if (currentBook().type !== "chapter") { renderZhenjiuKeypoints(view); return; }
-  var blocks = [];
-  ALL.forEach(function (it) {
-    if (ui.kpCh >= 0 && it.ci !== ui.kpCh) return;
-    it.redSegs.forEach(function (seg) {
-      var st = pStat(it.pid);
-      if (ui.kpWeak && st.s === 2) return;
-      blocks.push({ it: it, seg: seg });
-    });
-  });
-
-  var h = [];
-  h.push('<div class="page-head"><div class="page-title">重点速记</div>');
-  h.push('<div class="page-desc">集中呈现全部红色重点，先回忆再点击对照；共 ' +
-    blocks.length + ' 个重点片段</div></div>');
-
-  h.push('<div class="kp-filters">');
-  h.push('<button class="btn btn-sm' + (ui.kpCh < 0 ? " btn-primary" : "") + '" data-kpch="-1">全部</button>');
-  CUR.chapters.forEach(function (ch, ci) {
-    h.push('<button class="btn btn-sm' + (ui.kpCh === ci ? " btn-primary" : "") +
-      '" data-kpch="' + ci + '">' + esc(ch.title) + "</button>");
-  });
-  h.push('<button class="btn btn-sm' + (ui.kpWeak ? " btn-cinnabar" : "") +
-    '" id="kpWeak" style="margin-left:auto">只看未掌握</button></div>');
-
-  if (!blocks.length) {
-    h.push('<div class="empty-state">' + ICON.check + "<div>没有待复习的重点片段</div></div>");
-    view.innerHTML = h.join("");
-  } else {
-    blocks.forEach(function (b) {
-      var key = b.it.pid + "#" + b.seg.length + "#" + blocks.indexOf(b);
-      var show = ui.kpShow[key];
-      h.push('<div class="kp-card">');
-      h.push('<div class="kp-meta"><span class="p-id">' + b.it.pid + "</span><span>" +
-        esc("《" + b.it.ps.source + "》") + "</span>");
-      h.push('<span class="ctx">重点 ' + b.seg.length + " 字</span>");
-      h.push('<span class="pill ' + (pStat(b.it.pid).s === 2 ? "pill-green" : "pill-red") + '">' +
-        (pStat(b.it.pid).s === 2 ? "已掌握" : "未掌握") + "</span></div>");
-      if (show) {
-        h.push('<div class="kp-body"><span class="key-quote">' + esc(b.seg) + "</span></div>");
-        h.push('<div class="kp-foot"><button class="btn btn-sm btn-primary" data-kpok="1" data-pid="' +
-          b.it.pid + '" data-key="' + key + '">记住了</button>');
-        h.push('<button class="btn btn-sm" data-kpok="0" data-pid="' + b.it.pid +
-          '" data-key="' + key + '">没记住</button></div>');
-      } else {
-        h.push('<div class="kp-cover" data-cover="' + key + '">点击显示重点原文</div>');
-      }
-      h.push("</div>");
-    });
-    view.innerHTML = h.join("");
-  }
-
-  $all("[data-kpch]", view).forEach(function (b) {
-    b.addEventListener("click", function () { ui.kpCh = +b.dataset.kpch; renderKeypoints(view); });
-  });
-  var w = $("#kpWeak", view);
-  if (w) w.addEventListener("click", function () { ui.kpWeak = !ui.kpWeak; renderKeypoints(view); });
-  $all("[data-cover]", view).forEach(function (b) {
-    b.addEventListener("click", function () { ui.kpShow[b.dataset.cover] = true; renderKeypoints(view); });
-  });
-  $all("[data-kpok]", view).forEach(function (b) {
-    b.addEventListener("click", function () {
-      var ok = b.dataset.kpok === "1";
-      setStatus(b.dataset.pid, ok ? 2 : 1);
-      ui.kpShow[b.dataset.key] = false;
-      renderNav("keypoints");
-      toast(ok ? "已标记掌握　" + b.dataset.pid : "继续加油　" + b.dataset.pid);
-      renderKeypoints(view);
-    });
-  });
 }
 
 /* 针灸典籍　重点速记（考点陈述，点击对照自测） */
@@ -2747,7 +2768,7 @@ function renderRecite(view, q) {
     idx = segs.findIndex(function (s) { return s.id === q.seg; });
   }
   if (idx >= 0) renderReciteFocus(view, work, segs, idx, q);
-  else { bumpDaily("view"); renderReciteList(view, work, segs); }
+  else renderReciteList(view, work, segs);
 }
 function segStatusButtons(seg) {
   var st = pStat(seg.id).s;
@@ -2769,8 +2790,8 @@ function renderReciteList(view, work, segs) {
   }
   h.push('<div class="page-title">分段背诵　' + esc(work.title) + "</div>");
   h.push('<div class="page-desc">《标幽赋》原文子目录：全篇必背，按原文数字序号逐段背诵，共 ' + segs.length +
-    " 段；已背 " + done + " / " + segs.length + "。与期末复习提纲分开存放。</div></div>");
-  h.push('<div class="recite-overview"><div class="recite-prog"><i style="width:' +
+    ' 段；已背 <span id="reciteDoneCount">' + done + " / " + segs.length + '</span>。与期末复习提纲分开存放。</div></div>');
+  h.push('<div class="recite-overview"><div class="recite-prog"><i id="reciteProg" style="width:' +
     Math.round(100 * done / segs.length) + '%"></i></div>');
   h.push('<button class="btn btn-sm" id="reciteFirst">' + ICON.focus + "从第 1 段开始</button></div>");
   h.push('<div class="seg-list">');
@@ -2796,6 +2817,7 @@ function renderReciteList(view, work, segs) {
 var reciteSlideDir = "";   // 滑屏/按钮翻页时的滑入方向："next" | "prev"
 function renderReciteFocus(view, work, segs, idx, q) {
   var seg = segs[idx];
+  bumpDaily("view", seg.id);
   var fromSearch = !!(q && q.from === "search");
   var sfx = searchSuffix(q);
   var h = [];
@@ -2917,10 +2939,29 @@ function bindReciteSwipe(view, segs, idx, sfx) {
 }
 function bindRecite(view, segs) {
   $all(".seg-status", view).forEach(function (b) {
-    b.addEventListener("click", function () {
+    b.addEventListener("click", function (e) {
+      e.stopPropagation();
       var card = b.closest("[data-seg]");
       setStatus(card.getAttribute("data-seg"), +b.dataset.st);
-      render();
+      /* 原地更新状态三键，不整页重绘：保留滚动位置与译文展开状态 */
+      $all("button", b.closest(".status-cycle")).forEach(function (x) {
+        var on = x === b;
+        x.classList.toggle("on", on);
+        x.classList.toggle("new", on && x.dataset.st === "0");
+        x.classList.toggle("learn", on && x.dataset.st === "1");
+        x.setAttribute("aria-pressed", String(on));
+      });
+      var badge = card.querySelector(".seg-badge");
+      toast(b.textContent + "　第 " + (badge ? badge.textContent : "") + " 段");
+      /* 分段列表页：同步顶部进度条、已背计数与侧栏计数 */
+      var prog = $("#reciteProg", view);
+      if (prog) {
+        var doneN = segs.filter(function (s) { return pStat(s.id).s === 2; }).length;
+        prog.style.width = Math.round(100 * doneN / segs.length) + "%";
+        var dc = $("#reciteDoneCount", view);
+        if (dc) dc.textContent = doneN + " / " + segs.length;
+      }
+      renderNav(parseHash().name);
     });
   });
   $all(".seg-focus-btn", view).forEach(function (b) {
@@ -2994,10 +3035,10 @@ function renderReview(view) {
   var origin = isSeg ? ("《" + it.work.title + "》第 " + it.segNo + " 段") : ("《" + it.ps.source + "》");
   var idLabel = isSeg ? ("第 " + it.segNo + " 段") : it.pid;
   var lenLabel = (isSeg ? "本段 " : "重点 ") + card.seg.length + " 字";
-  var unitName = isSeg ? "文段" : "红色重点";
+  var unitName = isSeg ? "文段" : "重点片段";
   var h = [];
   h.push('<div class="page-head"><div class="page-title">今日复习</div>');
-  h.push('<div class="page-desc">按遗忘曲线安排，先回忆再对照；今日计划 ' + st.total + ' 张' + unitName + '</div></div>');
+  h.push('<div class="page-desc">按遗忘曲线安排，先回忆再对照；' + st.total + ' 张' + unitName + '</div></div>');
   h.push('<div class="rv-progress"><div class="rv-bar"><i style="width:' + pct + '%"></i></div>');
   h.push('<div class="rv-count">已复习 ' + st.idx + '　对 ' + st.ok + ' 错 ' + st.no +
     '　待处理 ' + (st.queue.length - st.idx) + '</div></div>');
@@ -3008,7 +3049,7 @@ function renderReview(view) {
     h.push('<div class="rv-actions"><button class="btn btn-cinnabar" id="rvOk">' + ICON.check +
       '记住了</button><button class="btn btn-ghost" id="rvNo">没记住</button></div>');
   } else {
-    h.push('<div class="rv-prompt">' + ICON.eye + '<div>先在脑中回忆这' + (isSeg ? "段" : "段红色重点") + '</div>');
+    h.push('<div class="rv-prompt">' + ICON.eye + '<div>先在脑中回忆这' + (isSeg ? "段" : "段重点片段") + '</div>');
     h.push('<button class="btn btn-primary" id="rvShow">显示答案</button></div>');
   }
   h.push('</div>');
@@ -3042,8 +3083,8 @@ function renderReviewDone(view, empty) {
   h.push('<div class="rv-done-t">' + (empty ? "今日没有到期的重点" : "今日复习完成") + '</div>');
   if (!empty) h.push('<div class="rv-done-s">共复习 ' + st.total + ' 张　答对 ' + st.ok + '　答错 ' + st.no + '</div>');
   var isSegBook = currentBook().type !== "chapter";
-  var kpLabel = isSegBook ? "去分段背诵" : "去重点速记";
-  var kpHash = isSegBook ? "#/recite" : "#/keypoints";
+  var kpLabel = isSegBook ? "去分段背诵" : "去条文研读";
+  var kpHash = isSegBook ? "#/recite" : "#/study";
   h.push('<div class="rv-done-actions"><button class="btn btn-primary" id="rvHome">返回仪表盘</button>');
   h.push('<button class="btn btn-ghost" id="rvKp">' + kpLabel + '</button></div></div>');
   view.innerHTML = h.join("");
